@@ -1,9 +1,7 @@
 import {
   afterEach, beforeEach, expect, test,
 } from '@jest/globals';
-import {
-  getPrompt, handleEvents, removePrompt, printHistories,
-} from '../app/index.js';
+import { handleEvents } from '../app/index.js';
 import config from '../config/index.js';
 import {
   createEvents, TIMEOUT, MOCK_USER_01, MOCK_TEXT_OK,
@@ -14,7 +12,6 @@ beforeEach(() => {
 });
 
 afterEach(() => {
-  removePrompt(MOCK_USER_01);
 });
 
 test('DEFAULT', async () => {
@@ -27,8 +24,6 @@ test('DEFAULT', async () => {
   } catch (err) {
     console.error(err);
   }
-  if (config.APP_DEBUG) printHistories();
-  expect(getPrompt(MOCK_USER_01).messages.length).toEqual(5);
   const replies = results.map(({ messages }) => messages.map(({ text }) => text));
   expect(replies).toEqual(
     [

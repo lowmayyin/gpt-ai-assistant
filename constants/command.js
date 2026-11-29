@@ -1,4 +1,2 @@
-export const TYPE_SUM = 'sum';
-export const TYPE_ANALYZE = 'analyze';
+// eslint-disable-next-line import/prefer-default-export
 export const TYPE_SYSTEM = 'system';
-export const TYPE_TRANSLATE = 'translate';

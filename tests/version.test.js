@@ -1,7 +1,7 @@
 import {
   afterEach, beforeEach, expect, test,
 } from '@jest/globals';
-import { getPrompt, handleEvents, removePrompt } from '../app/index.js';
+import { handleEvents } from '../app/index.js';
 import { COMMAND_SYS_VERSION } from '../app/commands/index.js';
 import { t } from '../locales/index.js';
 import { fetchVersion, getVersion } from '../utils/index.js';
@@ -12,7 +12,6 @@ beforeEach(() => {
 });
 
 afterEach(() => {
-  removePrompt(MOCK_USER_01);
 });
 
 test('COMMAND_SYS_VERSION', async () => {
@@ -28,7 +27,6 @@ test('COMMAND_SYS_VERSION', async () => {
   const current = getVersion();
   const latest = await fetchVersion();
   const isLatest = current === latest;
-  expect(getPrompt(MOCK_USER_01).messages.length).toEqual(3);
   const replies = results.map(({ messages }) => messages.map(({ text }) => text));
   expect(replies).toEqual(
     [

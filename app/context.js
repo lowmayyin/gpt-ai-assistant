@@ -13,8 +13,7 @@ import {
   fetchUser,
   generateTranscription,
 } from '../utils/index.js';
-import { Command, COMMAND_BOT_RETRY } from './commands/index.js';
-import { updateHistory } from './history/index.js';
+import { Command } from './commands/index.js';
 import {
   ImageMessage, Message, TemplateMessage, TextMessage,
 } from './messages/index.js';
@@ -116,7 +115,6 @@ class Context {
         return this.pushError(err);
       }
     }
-    updateHistory(this.id, (history) => history.write(this.source.name, this.trimmedText));
     return this;
   }
 
@@ -246,11 +244,11 @@ class Context {
     console.log(this.error.message);
     if (err.code === 'ECONNABORTED') {
       if (config.ERROR_MESSAGE_DISABLED) return this;
-      return this.pushText(t('__ERROR_ECONNABORTED'), [COMMAND_BOT_RETRY]);
+      return this.pushText(t('__ERROR_ECONNABORTED'));
     }
     if (err.response?.status >= 500) {
       if (config.ERROR_MESSAGE_DISABLED) return this;
-      return this.pushText(t('__ERROR_UNKNOWN'), [COMMAND_BOT_RETRY]);
+      return this.pushText(t('__ERROR_UNKNOWN'));
     }
     if (err.config?.baseURL) this.pushText(`${err.config.method.toUpperCase()} ${err.config.baseURL}${err.config.url}`);
     if (err.response) this.pushText(`Request failed with status code ${err.response.status}`);
