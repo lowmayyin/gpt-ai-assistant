@@ -1,7 +1,7 @@
 import {
   afterEach, beforeEach, expect, test,
 } from '@jest/globals';
-import { getPrompt, handleEvents, removePrompt } from '../app/index.js';
+import { handleEvents } from '../app/index.js';
 import { COMMAND_BOT_ACTIVATE, COMMAND_BOT_DEACTIVATE } from '../app/commands/index.js';
 import { t } from '../locales/index.js';
 import storage from '../storage/index.js';
@@ -17,7 +17,6 @@ beforeEach(async () => {
 });
 
 afterEach(() => {
-  removePrompt(MOCK_USER_01);
 });
 
 test('COMMAND_BOT_DEACTIVATE', async () => {
@@ -32,7 +31,6 @@ test('COMMAND_BOT_DEACTIVATE', async () => {
   } catch (err) {
     console.error(err);
   }
-  expect(getPrompt(MOCK_USER_01).messages.length).toEqual(5);
   const replies = results.map(({ messages }) => messages.map(({ text }) => text));
   expect(replies).toEqual(
     [

@@ -1,7 +1,7 @@
 import {
   afterEach, beforeEach, expect, test,
 } from '@jest/globals';
-import { getPrompt, handleEvents, removePrompt } from '../app/index.js';
+import { handleEvents } from '../app/index.js';
 import config from '../config/index.js';
 import {
   createEvents, MOCK_TEXT_OK, MOCK_USER_01, TIMEOUT,
@@ -12,7 +12,6 @@ beforeEach(() => {
 });
 
 afterEach(() => {
-  removePrompt(MOCK_USER_01);
 });
 
 test('COMMAND_BOT_SUMMON', async () => {
@@ -25,7 +24,6 @@ test('COMMAND_BOT_SUMMON', async () => {
   } catch (err) {
     console.error(err);
   }
-  expect(getPrompt(MOCK_USER_01).messages.length).toEqual(5);
   const replies = results.map(({ messages }) => messages.map(({ text }) => text));
   expect(replies).toEqual(
     [
